@@ -1,0 +1,44 @@
+=== EXPORT NTLM HASH ===
+Date/Heure : 2026-05-05 13:00:57
+
+--- LOGS DÉTAILLÉS ---
+ Challenge auto-généré (format invalide ou absent)
+ Protocole   : NTLM (NT LAN Manager)
+ Domaine     : LOCAL
+ Username    : agent11
+ Mot de passe: ********
+ Longueur    : 8 caractères
+
+=== PHASE 1 : LM Hash (legacy) ===
+ LM Hash (DES)  : cdd05dddf0b85a525acdcd7c247fa83a
+ ⚠ Désactivé par défaut depuis Windows Vista
+
+=== PHASE 2 : NT Hash ===
+ Encodage       : UTF-16LE (16 bytes)
+ NT Hash (MD4)  : 3cab0c3eaf7f080a071fd4367bb134ef
+
+=== PHASE 3 : NTLMv2 Hash ===
+ Identity       : strtoupper(username) + domaine
+ NTLMv2 Hash    : 9d6faa012cb8d441bc49f85d8129b4d4
+
+=== PHASE 4 : Blob NTLMv2 ===
+ Client Challenge : 8f3f746db2e4edb8
+ Server Challenge : 018034539a1975fa
+ Timestamp (Win)  : 80caac368fdcdc01 (2026-05-05 13:00:57)
+ Taille blob      : 50 bytes
+
+=== PHASE 5 : NTLMv2 Response ===
+ NTProofStr       : e1bccdc4f96286cfe0aed9d951b5c1e0
+ Session Base Key : 2a87062c76c0ec7162e1d8463795ba99
+ NTLMv2 Response  : e1bccdc4f96286cfe0aed9d951b5c1e0010100000000000080caac368fdcdc01...
+
+=== FORMAT HASHCAT (mode 5600) ===
+ AGENT11::LOCAL:018034539a1975fa:e1bccdc4f96286cfe0aed9d951b5c1e0:010100000000000080caac368fdcdc018f3f746db2e4edb80000000002000a004c004f00430041004c000000000000000000
+
+ Commande : .\hashcat -m 5600 -a 0 hashes\hash.txt dictionnaireockyou.txt -r rules/best66.rule
+
+--- FORMAT HASHCAT (mode 5600) ---
+AGENT11::LOCAL:018034539a1975fa:e1bccdc4f96286cfe0aed9d951b5c1e0:010100000000000080caac368fdcdc018f3f746db2e4edb80000000002000a004c004f00430041004c000000000000000000
+
+--- NTLMv2 RESPONSE (complet) ---
+e1bccdc4f96286cfe0aed9d951b5c1e0010100000000000080caac368fdcdc018f3f746db2e4edb80000000002000a004c004f00430041004c000000000000000000
