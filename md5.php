@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['texte'])) {
 <?php include 'header.php'; ?>
 
 <div class="container">
-    <h1>Générateur MD5</h1>
+    <h1>MD5</h1>
     
     <form method="POST">
         <label for="texte">Entrez le texte à encoder :</label>

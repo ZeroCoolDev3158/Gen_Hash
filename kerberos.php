@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['texte'])) {
 <?php include 'header.php'; ?>
 
 <div class="container">
-    <h1>Générateur Kerberos</h1>
+    <h1>Kerberos</h1>
     
     <form method="POST">
         <label for="principal">Principal :</label>

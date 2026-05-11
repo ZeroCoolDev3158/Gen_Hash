@@ -8,7 +8,8 @@ $domaine = '';
 $username = '';
 $logs = [];
 
-// ── Fonction d'export en fichier ────────────────────────────────
+
+// ── Fonction d'export en fichier txt────────────────────────────────
 function exportToFile($logs, $hashcatFormat, $ntlmv2Response) {
     $ntlmDir = __DIR__ . '/NTLM';
     
@@ -165,7 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['texte'])) {
 ?>
 <?php include 'header.php'; ?>
 <div class="container">
-    <h1>Générateur NTLM</h1>
+    <h1>NTLM</h1>
 
     <form method="POST">
         <label for="domaine">Domaine :</label>
