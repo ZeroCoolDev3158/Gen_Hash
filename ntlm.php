@@ -144,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['texte'])) {
         $logs[] = " NTLMv2 Response  : " . substr($ntlmv2Response, 0, 64) . "...";
         $logs[] = "";
 
-        // ── FORMAT HASHCAT ─────────────────────────────────────────
+        // ── FORMAT HASHCAT CONCATENATION─────────────────────────────────────────
         $logs[] = "=== FORMAT HASHCAT (mode 5600) ===";
         $hashcatFormat =
             strtoupper($username) . "::" . strtoupper($domaine) . ":"
@@ -153,12 +153,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['texte'])) {
             . bin2hex($blob);
         $logs[] = " " . $hashcatFormat;
         $logs[] = "";
-        $logs[] = " Commande : .\hashcat -m 5600 -a 0 hashes\hash.txt dictionnaire\rockyou.txt -r rules/best66.rule";
+        $logs[] = " Commande : .\hashcat -m 5600 -a 0 hashes\hashNTLM.txt dictionnaire/rockyou.txt -r rules/best66.rule";
 
         // Enregistrement en txt pour export
         $exportedFile = exportToFile($logs, $hashcatFormat, $ntlmv2Response);
         $logs[] = "";
-        $logs[] = "✓ Export enregistré : " . basename($exportedFile);
+        $logs[] = "Export enregistré : " . basename($exportedFile);
 
         $result = "NTLMv2 Response : " . substr($ntlmv2Response, 0, 32) . "...";
     }

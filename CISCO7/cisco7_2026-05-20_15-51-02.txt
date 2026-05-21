@@ -1,0 +1,10 @@
+--- LOGS DÉTAILLÉS ---
+ Système: Cisco IOS
+ Type de chiffrement: type7_decode
+ Mot de passe: **********************
+ Longueur du mot de passe: 22 caractères
+ Type 7 (décodé): 6sK0_guest
+ Seed d'entrée: 12
+
+--- CISCO7 RESPONSE (complet) ---
+

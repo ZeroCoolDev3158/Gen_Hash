@@ -1,0 +1,44 @@
+=== EXPORT NTLM HASH ===
+Date/Heure : 2026-05-20 15:31:18
+
+--- LOGS DÉTAILLÉS ---
+ Challenge auto-généré (format invalide ou absent)
+ Protocole   : NTLM (NT LAN Manager)
+ Domaine     : WORK
+ Username    : User
+ Mot de passe: **********
+ Longueur    : 10 caractères
+
+=== PHASE 1 : LM Hash (legacy) ===
+ LM Hash (DES)  : 0f6bf21c5009e02c9e3e994f55073e5b
+ ⚠ Désactivé par défaut depuis Windows Vista
+
+=== PHASE 2 : NT Hash ===
+ Encodage       : UTF-16LE (20 bytes)
+ NT Hash (MD4)  : eb1fcb1ca1f970b1961b0f70f687b8ed
+
+=== PHASE 3 : NTLMv2 Hash ===
+ Identity       : strtoupper(username) + domaine
+ NTLMv2 Hash    : 61ba60a6f24f8d3626d0f6c97f1c986d
+
+=== PHASE 4 : Blob NTLMv2 ===
+ Client Challenge : 40503009df82461a
+ Server Challenge : 7c67a5ac1025c267
+ Timestamp (Win)  : 0067ceb36de8dc01 (2026-05-20 15:31:18)
+ Taille blob      : 48 bytes
+
+=== PHASE 5 : NTLMv2 Response ===
+ NTProofStr       : 6bc69cccf1e2c623b11087ca75601d48
+ Session Base Key : ac4cc38692460d308262ffa4573ca77a
+ NTLMv2 Response  : 6bc69cccf1e2c623b11087ca75601d4801010000000000000067ceb36de8dc01...
+
+=== FORMAT HASHCAT (mode 5600) ===
+ USER::WORK:7c67a5ac1025c267:6bc69cccf1e2c623b11087ca75601d48:01010000000000000067ceb36de8dc0140503009df82461a000000000200080057004f0052004b000000000000000000
+
+ Commande : .\hashcat -m 5600 -a 0 hashes\hash.txt dictionnaire/rockyou.txt -r rules/best66.rule
+
+--- FORMAT HASHCAT (mode 5600) ---
+USER::WORK:7c67a5ac1025c267:6bc69cccf1e2c623b11087ca75601d48:01010000000000000067ceb36de8dc0140503009df82461a000000000200080057004f0052004b000000000000000000
+
+--- NTLMv2 RESPONSE (complet) ---
+6bc69cccf1e2c623b11087ca75601d4801010000000000000067ceb36de8dc0140503009df82461a000000000200080057004f0052004b000000000000000000

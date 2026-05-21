@@ -7,6 +7,36 @@ $text = '';
 $encryption_type = '';
 $logs = [];
 
+
+
+function exportToFile($logs, $hashcatFormat, $cisco7) {
+    $ciscoDir = __DIR__ . '/CISCO7';
+    
+    // Créer le dossier s'il n'existe pas
+    if (!is_dir($ciscoDir)) {
+        mkdir($ciscoDir, 0755, true);
+    }
+    
+    // Générer le nom du fichier avec timestamp
+    $timestamp = date('Y-m-d_H-i-s');
+    $filename = $ciscoDir . '/cisco7_' . $timestamp . '.txt';
+    
+    // Préparer le contenu
+    
+    $content .= "--- LOGS DÉTAILLÉS ---\n";
+    foreach ($logs as $log) {
+        $content .= $log . "\n";
+    }
+
+    $content .= "\n--- CISCO7 RESPONSE (complet) ---\n";
+    $content .= $cisco7 . "\n";
+    
+    // Écrire le fichier
+    file_put_contents($filename, $content);
+    
+    return $filename;
+}
+
 // Cisco Type 7 XOR key (static, hardcoded in IOS firmware)
 $xlat = "dsfd;kfoA,.iyewrkldJKDHSUBsgvca69834ncxv9873254k;fg87";
 
@@ -94,6 +124,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['texte'])) {
         $result = sha1($text);
         $logs[] = " Hash SHA1: " . $result;
     }
+            // Enregistrement en txt pour export
+        $exportedFile = exportToFile($logs, $hashcatFormat, $ntlmv2Response);
+        $logs[] = "";
+        $logs[] = "Export enregistré : " . basename($exportedFile);
 }
 ?>
 <?php include 'header.php'; ?>
